@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Porjeto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="estilo.css"/>
+
+    <script language="javascript" type="text/javascript">
+        function validarCadastro(){
+
+        var nome_cadastro = formCadastro.nome_cad.value;
+        var email_cadastro = formCadastro.email_cad.value;
+        var senha_cadastro = formCadastro.senha_cad.value;
+        
+            if(nome_cadastro == ""){
+                alert('Preencha o campo com seu nome primeiro!');
+                formCadastro.nome_cad.focus();
+            return false;
+            }
+
+            else if(email_cadastro == "" || !email_cadastro.includes("@gmail.com")){
+                alert('Preencha o campo com seu email ou um e-mail valido!');
+                formCadastro.email_cad.focus();
+            return false;
+            }
+
+            else if(senha_cadastro == "" || senha_cadastro.length<6){
+                alert('Preencha o campo com sua senha ou tenha uma senha mais forte! ');
+                formCadastro.senha_cad.focus();
+            return false;
+            }
+            else {
+                alert('Usuario cadastrado com sucesso! \n O e-mail cadastrado: '+ 
+                email_cadastro + ' terá que ser valiado. \n Favor confirmar o cadastro no seu e-mail')
+            }
+        }
+
+        function validarLogin(){
+
+        var email_login = formLogin.email_log.value;
+        var senha_login = formLogin.senha_log.value;
+
+            if(email_login == "" || !email_login.includes("@gmail.com")){
+                alert('Preencha o campo com seu email ou um e-mail valido!');
+                formLogin.email_log.focus();
+            return false;
+            }
+
+            else if(senha_login == "" || senha_login.length<6){
+                alert('Preencha o campo com sua senha ou tenha uma senha mais forte!');
+                formLogin.senha_log.focus();
+            return false;
+            }
+            else {
+                alert('Usuario Logado com sucesso! \n O e-mail logado: '+ 
+                email_cadastro + ' possui conta. \n Seja bem vindo')
+            }
+
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <a class="links" id="paracadastro"></a>
+        <a class="links" id="paralogin"></a>
+
+        <div class="content">
+        <!--FORMULÁRIO DE LOGIN-->
+            <div id="login">
+                <form name="formLogin" method="post" action="">
+                    <h1>Login</h1>
+                    <p>
+                        <label for="email_log">Seu e-mail</label>
+                        <input id="email_log" name="email_log" 
+                        required="required" type="email" 
+                        placeholder="ex. jaca@projeto.com"/>
+                    </p>
+                    <p>
+                        <label for="senha_log">Sua senha</label>
+                        <input id="senha_log" name="senha_log" 
+                        required="required" maxlength="8" type="password"
+                        placeholder="ex. ............">
+                    </p>
+
+                    <p>
+                        <input type="checkbox" name="manterlogado" 
+                        id="manterlogado" value=""/>
+                        <label for="manterlogado">Manter-me logao</label>
+                    </p>
+
+                    <p>
+                        <input type="submit" value="Logar" onclick="return validarLogin()"/>
+                    </p>
+
+                    <p class="link">
+                        Ainda não tem conta?
+                        <a href="#paracadastro"> Cadastre-se </a>
+                    </p>
+                </form>
+            </div>
+
+        <!--FORMULÁRIO DE CADASTRO-->
+            <div id="cadastro">
+                <form name="formCadastro" method="post" action="">
+                    <h1>Cadastro</h1>
+
+                    <p>
+                        <label for="nome_cad">Seu nome</label>
+                        <input id="nome_cad"  name="nome_cad"
+                        required="required" type="text"
+                        placeholder="nome"/>
+                    </p>
+
+                    <p>
+                        <label for="email_cad">Seu e-mail</label>
+                        <input id="email_cad" name="email_cad" 
+                        required="required" type="email" 
+                        placeholder="ex. jaca@projeto.com"/>
+                    </p>
+
+                    <p>
+                        <label for="senha_cad">Sua senha</label>
+                        <input id="senha_cad" name="senha_cad" 
+                        required="required" maxlength="8" type="password"
+                        placeholder="ex. ............">
+                    </p>
+
+                    <p>
+                        <input type="submit" value="Cadastrar" onclick="return validarCadastro()"/>
+                    </p>
+
+                    <p class="link">
+                        Já tem conta?
+                        <a href="#paralogin"> Ir para Login </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
